@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "388205864649",
+    "project_id": "fir-authdemoapp-28fc3",
+    "storage_bucket": "fir-authdemoapp-28fc3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:388205864649:android:7cbb85be49233c9afc4f18",
+        "android_client_info": {
+          "package_name": "com.roman.firebaseauthdemoapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXzDIMb5QHpcUpOs5ov4gsXOWw6P-j0b4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
