@@ -77,7 +77,7 @@ dependencies {
     implementation("androidx.compose.runtime:runtime-livedata:1.6.0")
 
     // Biblioteca AI adicional del segundo archivo
-    implementation("com.google.ai.client.generativeai:generativeai:0.7.0")
+    implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
 
     //YCharts
     implementation("co.yml:ycharts:2.1.0")
