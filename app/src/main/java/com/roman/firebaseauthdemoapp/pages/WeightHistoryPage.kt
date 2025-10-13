@@ -1,11 +1,11 @@
 package com.roman.firebaseauthdemoapp.pages
-
 import android.util.Log
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -33,7 +33,6 @@ fun WeightHistoryPage(navController: NavController) {
     var weightEntries by remember { mutableStateOf<List<WeightEntry>>(emptyList()) }
     var weightInput by remember { mutableStateOf("") }
 
-
     LaunchedEffect(email) {
         currentUser = userDao.getUserByName(email)
         Log.d("WeightHistory", "Usuario encontrado: $currentUser")
@@ -42,7 +41,6 @@ fun WeightHistoryPage(navController: NavController) {
     // Recoger los pesos del usuario si existe
     LaunchedEffect(currentUser) {
         currentUser?.let { userEntity ->
-            // Recolectar los pesos utilizando Flow
             weightEntryDao.getWeightsForUser(userEntity.id).collect { entries ->
                 weightEntries = entries
                 Log.d("WeightHistory", "Pesos recuperados: ${entries.size}")
@@ -103,7 +101,7 @@ fun WeightHistoryPage(navController: NavController) {
         ) {
             items(weightEntries) { entry ->
                 WeightItem(entry = entry) {
-                    // Eliminar el peso del historial
+                    // Se ejecuta al confirmar eliminación
                     scope.launch {
                         weightEntryDao.deleteWeight(entry.id)
                         Log.d("WeightHistory", "Peso eliminado: ${entry.id}")
@@ -118,10 +116,12 @@ fun WeightHistoryPage(navController: NavController) {
 @Composable
 fun WeightItem(
     entry: WeightEntry,
-    onDeleteClicked: () -> Unit  // Callback para manejar la eliminación del peso
+    onDeleteConfirmed: () -> Unit  // Callback que se ejecuta al confirmar la eliminación
 ) {
     val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
     val formattedDate = dateFormat.format(Date(entry.date))
+
+    var showDialog by remember { mutableStateOf(false) } // Estado para mostrar el diálogo
 
     Column(modifier = Modifier.padding(8.dp)) {
         Text("Fecha: $formattedDate", fontWeight = FontWeight.Bold)
@@ -129,12 +129,39 @@ fun WeightItem(
         if (entry.bodyFatWeight > 0) Text("Grasa corporal: ${entry.bodyFatWeight} kg")
         if (entry.muscleMassWeight > 0) Text("Masa muscular: ${entry.muscleMassWeight} kg")
 
-        // Botón para eliminar el peso
+        // Botón de eliminar con icono de basura
         Button(
-            onClick = onDeleteClicked,
+            onClick = { showDialog = true },
             modifier = Modifier.padding(top = 8.dp)
         ) {
-            Text("Eliminar")
+            Icon(
+                imageVector = Icons.Default.Delete,
+                contentDescription = "Eliminar"
+            )
+        }
+
+        // Diálogo de confirmación
+        if (showDialog) {
+            AlertDialog(
+                onDismissRequest = { showDialog = false },
+                title = { Text("Eliminar peso") },
+                text = { Text("¿Estás seguro de que quieres eliminar este peso?") },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            onDeleteConfirmed() // Ejecuta la eliminación
+                            showDialog = false
+                        }
+                    ) {
+                        Text("Sí")
+                    }
+                },
+                dismissButton = {
+                    Button(onClick = { showDialog = false }) {
+                        Text("No")
+                    }
+                }
+            )
         }
     }
 }

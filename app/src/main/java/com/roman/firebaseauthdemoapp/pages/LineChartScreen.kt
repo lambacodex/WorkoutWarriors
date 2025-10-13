@@ -17,9 +17,6 @@ import co.yml.charts.common.model.Point
 import co.yml.charts.ui.linechart.LineChart
 import co.yml.charts.ui.linechart.model.*
 import com.google.firebase.auth.FirebaseAuth
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 @Composable
 fun LineChartScreen(navController: NavController) {
@@ -67,12 +64,7 @@ fun LineChartScreen(navController: NavController) {
         .axisStepSize(100.dp)
         .backgroundColor(Color.Transparent)
         .steps(pointsData.size - 1)
-        .labelData { i ->
-            if (i < weightEntries.size) {
-                val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-                dateFormat.format(Date(weightEntries[i].date))
-            } else ""
-        }
+
         .labelAndAxisLinePadding(50.dp)
         .axisLineColor(MaterialTheme.colorScheme.tertiary)
         .axisLabelColor(MaterialTheme.colorScheme.tertiary)
